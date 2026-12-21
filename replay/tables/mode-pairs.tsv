@@ -1,0 +1,11 @@
+mode_a	mode_b	distinct	equal	equal_at_x_only
+constant	mirror	2414	610	16
+constant	nearest	2390	634	40
+constant	reflect	2414	610	16
+constant	wrap	2414	610	16
+mirror	nearest	1741	1283	509
+mirror	reflect	1723	1301	509
+mirror	wrap	1417	1607	563
+nearest	reflect	1044	1980	375
+nearest	wrap	1713	1311	537
+reflect	wrap	1738	1286	494

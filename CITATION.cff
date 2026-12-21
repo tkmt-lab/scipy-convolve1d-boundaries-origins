@@ -1,0 +1,16 @@
+{
+  "cff-version": "1.2.0",
+  "type": "dataset",
+  "message": "Please cite the version used for your comparison. Data and documentation are CC BY 4.0. The Python tools use Apache-2.0.",
+  "title": "SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "family-names": "Takimoto",
+      "given-names": "Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "repository-code": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins"
+}

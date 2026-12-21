@@ -1,0 +1,28 @@
+{
+  "title": "SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "Saved inputs and CPU returns let developers compare implementations of scipy.ndimage.convolve1d with exact sums for five boundary extensions. In SciPy 1.17.0 and 1.18.1, reversing a one-sided kernel at the near-symmetry threshold can turn a missing contribution into an extra one at the same coordinate. The Python tools replay the saved examples without SciPy. The real-operator results cover five boundary extensions, periodic transposition and mirror weights. Integer checks and identification of modes and origins use the specified SciPy 1.17.0 family. Origin Q requires a complete schedule. The coefficient comparison covers odd-length kernels on the one-dimensional NumPy/CPU float64 path with wrap and axis 0 in SciPy 1.17.0 and 1.18.1. Both directions and all legal origins give 74 inputs per version. E uses one end tap 2^-d at d=51,52,53 (18 coordinates each). L uses length-seven kernels with b=±h, h=2^-52 (56 each). Predictions match 166/166 returns and 40/166 differ from the definition sum per version. The E subset with centre origin has 6 inputs / 18 coordinates per version. The scientific claims stay within the accepted stage-2 ranges. The 166 coordinates per version cover the symmetric and general branches only. The antisymmetric branch is described from source and has no measured coordinate in this comparison. Sign reversal with exact intermediates and residue-class cancellation are first-stage reference examples only. Mode fingerprints, minimal saved sets, origin R and the 19 regression cells / 69 coordinates are not claimed. SciPy 1.18.1 additional measurements are missing (0/180 components, 0/22 coordinates). Ordinary API use is unmeasured. Linux x86_64 NumPy/CPU float64 only; no formalization. No claim of priority. The stage-2 agreement over 166 coordinates is quoted. The bundled threshold comparison covers 39 saved rows including controls. A Japanese technical note explains the formulas. AI assisted with analysis, checks and drafting. Text and data are licensed under CC BY 4.0 and software under Apache-2.0.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "convolution",
+    "boundary conditions",
+    "SciPy",
+    "binary64",
+    "identifiability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

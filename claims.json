@@ -1,0 +1,162 @@
+{
+  "title_ja": "SciPy convolve1d の境界・原点・近対称核の回帰試験データと再生ツール",
+  "title_en": "SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels",
+  "version": "1.0.0",
+  "model": "One-dimensional finite convolution D_i(w) = sum_j w_j E_a(x, i+c-j) of a known signal x (length n) with a kernel w (length m) given in caller order, centre c = floor(m/2) + o for a legal integer origin o, and boundary extension E_a for a in {wrap, nearest, reflect, mirror, constant}. The main comparisons use return arrays of scipy.ndimage.convolve1d, axis 0, NumPy/CPU float64, on Linux x86_64, saved before this release. The periodic reference table also uses corresponding correlate1d calls and the grid-wrap spelling for both functions. This release makes no new SciPy call.",
+  "stage_terms": {
+    "stage_1": "A verifier who did not see the research-side records fixed inputs and predictions before measuring the named version.",
+    "stage_2": "A second verifier compared the fixed stage-1 predictions with the research-side inputs and saved records on the same coordinates.",
+    "public_claim_rule": "C1-C7 report only ranges accepted at their own stage 2, with conditions where indicated. C8 records a reproducibility check. Stage-1-only results and self-checks carry no additional scientific claim."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "label": "finite.sum",
+      "locations": ["replay/PAPER.md:L13-L31", "replay/PAPER.md:L102"],
+      "assumptions": "Proof: any real x, w, legal origin o and the five extensions in the technical note replay/PAPER.md (lines 23-29). Finite check: SciPy 1.17.0, NumPy 2.3.5, convolve1d axis 0, NumPy/CPU float64 on Linux x86_64; n, m = 1..6, all legal origins, all unit vectors plus x_i = i-1 and w_j = j+1, constant extension value 3. Sample magnitudes <= 4 and kernel l1 weight <= 21, so every product and partial sum is exact in binary64.",
+      "conclusion": "Each extension defines an affine map x -> Ax + b with b = 0 except for constant. On the specified family the saved SciPy 1.17.0 return values equal the exact definition sums: 15,120 output vectors and 62,720 output coordinates with 0 mismatches.",
+      "versions_and_inputs": "SciPy 1.17.0 only, specified small-integer family above.",
+      "evidence": "Prose derivation; stage 1 and stage 2 accepted on the 15,120 vectors / 62,720 coordinates; the provenance-checked saved calls were also accepted at stage 2. Bundled replay recomputes the exact sums from the saved calls.",
+      "limits": "Other SciPy versions, dtypes, axes, builds and GPU paths are not covered. SciPy 1.18.1 is outside the version fixed for this family.",
+      "evidence_files": ["replay/stages/VERIFICATION.md", "replay/proofs/FINITE.md", "replay/proofs/finite-calls.tsv", "replay/tables/finite-calls.tsv", "replay/tables/metrics.tsv"],
+      "check_kind": "The parent recomputes all definition sums. Acceptance of the original call provenance is cited from the stage table.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, line 'C1: 15120 vectors, 62720 coordinates'"}
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "wrap.transpose",
+      "locations": ["replay/PAPER.md:L33"],
+      "assumptions": "Real definition sum with wrap extension, any n, m >= 1 (including m > n), legal centre c.",
+      "conclusion": "The transpose of the wrap matrix is the wrap convolution with the reversed kernel w'_{m-1-j} = w_j and centre c' = m-1-c, i.e. origin -o for odd m and -1-o for even m. On SciPy 1.17.0 with the integer family (n, m = 1..6, unit and arithmetic kernels, all legal origins) 672 matrix pairs / 10,192 entries agree with 0 mismatches.",
+      "versions_and_inputs": "Statement about the real operator; finite agreement on SciPy 1.17.0 integer inputs only.",
+      "evidence": "Prose proof; stage 1 and stage 2 accepted on 672 matrix pairs.",
+      "limits": "This is a statement about the real definition sum, not about API outputs for every kernel. With the near-symmetric kernel (h,0,0), h = 2^-52, the saved SciPy 1.17.0 unit responses do not satisfy it (6 off-diagonal entries; reference value from research-side records, not verified). The same unit-response inputs were not measured on SciPy 1.18.1 (0/180 components comparable).",
+      "evidence_files": ["replay/stages/VERIFICATION.md", "replay/tables/finite-matrices.tsv", "replay/proofs/TRANSPOSE.md", "replay/proofs/transpose.tsv", "replay/tables/metrics.tsv"],
+      "check_kind": "The parent checks both sides of every saved integer matrix identity against exact operators. The general proof is prose. Stage-2 agreement is cited from the stage table.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, line 'C2: 672 transpose pairs, 10192 entry pairs'"}
+      ]
+    },
+    {
+      "id": "C3",
+      "label": "mirror.weight",
+      "locations": ["replay/PAPER.md:L35"],
+      "assumptions": "n >= 2, odd m, centre origin, exactly symmetric real kernel, mirror (grid-point reflection) extension.",
+      "conclusion": "With W = diag(1, 2, ..., 2, 1), W A = A^T W: the mirror operator is self-adjoint for x^T W y. On SciPy 1.17.0, 2 <= n <= 6, m = 1, 3, 5, o = 0 and symmetric basis kernels, 30 matrices / 540 entries agree.",
+      "versions_and_inputs": "Real operator; finite agreement on SciPy 1.17.0 integer inputs only.",
+      "evidence": "Prose proof; stage 1 and stage 2 accepted on 30 matrices.",
+      "limits": "Exactly symmetric kernels only; other versions not covered.",
+      "evidence_files": ["replay/stages/VERIFICATION.md", "replay/tables/finite-matrices.tsv", "replay/proofs/FINITE.md", "replay/tables/metrics.tsv"],
+      "check_kind": "The parent checks both sides of every saved integer matrix identity against exact operators. The general proof is prose. Stage-2 agreement is cited from the stage table.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, line 'C3: 30 mirror matrices, 540 entry pairs'"}
+      ]
+    },
+    {
+      "id": "C4",
+      "label": "kernel.branch (implementation path)",
+      "locations": ["replay/PAPER.md:L39-L45", "replay/PAPER.md:L130"],
+      "assumptions": "SciPy 1.17.0 and 1.18.1, scipy.ndimage.convolve1d, one-dimensional NumPy/CPU path, finite real binary64 signal and coefficients, output of the same precision, wrap, odd kernel length m = 2s+1, epsilon = 2^-52, comparisons evaluated in binary64.",
+      "conclusion": "Reading the source of both versions gives the effective kernel H(w): (1) if every pair satisfies |fl(L_u - R_u)| <= epsilon, each pair becomes (R_u, R_u); (2) otherwise, if every pair satisfies |fl(L_u + R_u)| <= epsilon, each pair becomes (-R_u, R_u); (3) otherwise taps are used as given. The centre tap is kept on all three paths. If every intermediate sum and product is exact, the return value is D_i(H(w)). At stage 2 the branch prediction matched 166/166 return coordinates per version. The returns differed from the original definition sum at 40/166 coordinates per version.",
+      "versions_and_inputs": "Each of SciPy 1.17.0 and 1.18.1, axis 0, both kernel directions and all legal origins, 74 inputs and 166 coordinates. E (54 coordinates) uses x=(0,2^52,0), w=(2^-d,0,0) and its reverse, origins -1..1. For d=51 (general), 52 (equality), 53 (below threshold), the differences from the definition sum number 0/18, 6/18, 6/18 respectively. L (112 coordinates) uses both length-two unit signals, length-seven w=(0,0,0,0,b,0,h) and its reverse, h=2^-52, origins -3..3. The differences number 0/56 for b=-h and 28/56 for b=+h.",
+      "evidence": "The stage table (implementation path, line 51) records the comparison with CPU returns. Stage 1 was conditional on the path and versions. The E/L return ledger is not bundled. The 166 coordinates per version cover the symmetric and general branches only. The antisymmetric branch is described from source and has no measured coordinate in this comparison.",
+      "limits": "Other code paths (N-dimensional correlate, other dtypes, GPU), other versions and builds are not covered. The separate stage-1 check on a self-chosen family (37 cases x 2 directions, periods 13 and 7; 1,480/1,480 coordinates per version) is accepted only under the condition that products and sums are exactly representable; its stage 2 is not applicable (the stage 2 compared E and L). Whether the branch matters in ordinary public-API use is not measured.",
+      "evidence_files": ["replay/stages/VERIFICATION.md", "replay/sources/REFERENCES.md", "check_packet.py"],
+      "check_kind": "Exact model recount of E and L only. The 166/166 agreement with returns and source reading are cited. The bundled return check covers C5 and three control coordinates.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, line 'C4 model only: E 0/18 6/18 6/18, L 0/56 28/56, total 40/166'"}
+      ]
+    },
+    {
+      "id": "C5",
+      "label": "kernel.branch (one-sided kernels)",
+      "locations": ["replay/PAPER.md:L47", "replay/PAPER.md:L130"],
+      "assumptions": "n = m = 3, o = 0, wrap, axis 0, x = (0, 2^52, 0), h = 2^-d with d in {51, 52, 53}, head kernel (h,0,0) and tail kernel (0,0,h); SciPy 1.17.0 and 1.18.1 on Linux x86_64 NumPy/CPU float64.",
+      "conclusion": "For d = 51 both versions return the definition sums. For d = 52, 53 the first symmetric branch is taken: the head kernel returns zero and the tail kernel returns t(e_0 + e_2), t = 2^(52-d). Return minus definition at coordinate 0 is -1, +1 (d = 52) and -1/2, +1/2 (d = 53). In each version 6 inputs / 18 coordinates match the prediction.",
+      "versions_and_inputs": "Each of SciPy 1.17.0 and 1.18.1: 6 inputs, 18 coordinates.",
+      "evidence": "Stage 2 accepted separately for each version (6 inputs, 18 coordinates).",
+      "limits": "Only these inputs. Ordinary use of convolve1d is not measured.",
+      "evidence_files": ["replay/tables/threshold-observations.tsv", "replay/tables/witnesses.tsv", "replay/stages/VERIFICATION.md"],
+      "check_kind": "Recompute both directions using the 18 saved centre-origin E coordinates per version. Three extra control rows for 1.17.0 alone bring the attack file to 39 rows. The separate stage-2 verdicts are cited.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, line 'attack d=52: pair rule matched 39/39 saved rows; single-coefficient exclusion matched 8/12 d=52 coordinates'"}
+      ]
+    },
+    {
+      "id": "C6",
+      "label": "mode.projection",
+      "locations": ["replay/PAPER.md:L72-L74"],
+      "assumptions": "SciPy 1.17.0, specified small-integer family (3,024 labelled inputs), signal, kernel and origin fixed, five boundary modes as candidates.",
+      "conclusion": "(a) Matching saved positions against boundary candidates and choosing coordinates that keep the full-length distinctions agrees with the research side on all 62,720 components and 86,016 position sets. (b) For every input, all minimum-size schedules that keep the full-length mode partition when any single coordinate is missing were determined, and the events that lose identification were reproduced (908 feasible inputs, 2,116 infeasible, 1,132 minimum schedules including ties and empty schedules, 9,338 unordered mode pairs merging after one deletion from the full schedule).",
+      "versions_and_inputs": "SciPy 1.17.0 specified family only.",
+      "evidence": "Stage 2 accepted for (a) and for (b).",
+      "limits": "The full-length output fingerprints of the five modes and the minimal saved sets without missing coordinates are stage-1 only and are not claimed. The one-missing schedule of (b) is defined differently from the minimal saved set and does not replace its stage 2. Equal full-length outputs do not imply equal operators.",
+      "evidence_files": ["replay/stages/VERIFICATION.md", "replay/tables/finite-calls.tsv", "replay/tables/mode-pairs.tsv", "replay/proofs/boundary.tsv"],
+      "check_kind": "From the full api vectors in finite-calls.tsv, enumerate every position set, retaining all smallest sets with at least two positions in each nonempty pairwise difference set. Count one-position differences by unordered pair. The stage table supplies the independent comparison verdicts.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, line 'C6: 3024 inputs, 86016 schedules, 908 feasible, 2116 infeasible, 1132 minimum schedules, 9338 merge witnesses'"}
+      ]
+    },
+    {
+      "id": "C7",
+      "label": "origin.projection P and Q",
+      "locations": ["replay/PAPER.md:L76-L98"],
+      "assumptions": "SciPy 1.17.0 specified family; groups G = (n, m, x, w, mode), all legal origins in each group (3,645 groups).",
+      "conclusion": "P: from full-length outputs, all legal origins compatible with the observation are found (12,566 classes and 24,112 first-difference pairs agree at stage 2). Q: when every scheduled coordinate has arrived, compatibility of the declared origin is decided (23,596 compatible and 48,224 contradicted among 71,820 full-length call/declaration pairs).",
+      "versions_and_inputs": "SciPy 1.17.0 specified family only.",
+      "evidence": "P: stage 2 accepted. Q: stage 2 accepted under the condition that the schedule is complete.",
+      "limits": "Q with a partially received schedule: an arrived value can refute a declaration at once, but acceptance of the whole schedule is held until all scheduled values arrive (the two stage implementations differed on early_conflict). R (all minimal schedules keeping the origin partition) is stage-1 only and not claimed; the comparison of 8,964 minimal masks made inside Q's stage 2 is an auxiliary self-check and does not count as R's stage 2.",
+      "evidence_files": ["replay/stages/VERIFICATION.md", "replay/tables/finite-calls.tsv", "replay/tables/origin-by-mode.tsv", "replay/proofs/boundary.tsv"],
+      "check_kind": "Group full api vectors by labelled signal, kernel and mode. Count distinct outputs and unequal unordered pairs, then compare each call with each legal declaration including itself. Only full-length totals are replayed here. The stage table supplies the independent verdicts and the condition on Q.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, line 'C7: 3645 groups, 12566 classes, 24112 unequal pairs, 71820 full-length declarations, 23596 compatible, 48224 contradicted'"}
+      ]
+    },
+    {
+      "id": "C8",
+      "label": "reproducible tables",
+      "locations": ["replay/PAPER.md:L106-L126"],
+      "assumptions": "Bundled saved observations and input formulas only; Python 3.10+ standard library; no SciPy call.",
+      "conclusion": "The seven tables and their SHA-256 list regenerate byte-identically under python3 -B and python3 -OB. The technical note replay/PAPER.md matches the 15 regenerated counts in metrics.tsv and their registered units.",
+      "versions_and_inputs": "Saved records only.",
+      "evidence": "Deterministic replay checked by check_packet.py.",
+      "limits": "Replay re-aggregates saved values; it does not re-measure SciPy.",
+      "evidence_files": ["check_packet.py", "replay/tables/rebuild.py", "replay/tables/check.py", "replay/tables/outputs.sha256", "TABLES.md"],
+      "check_kind": "Each parent run regenerates twice and compares with the bundled bytes. Run both modes to compare outputs.",
+      "reproduce": [
+        {"command": "python3 -B check_packet.py", "expect": "exit 0, last line starts with PASS"},
+        {"command": "python3 -OB check_packet.py", "expect": "same stdout and exit code as -B"}
+      ]
+    }
+  ],
+  "reference_only": [
+    {"label": "periodic.alias", "statement": "Exact-arithmetic necessary and sufficient condition (residue-class coefficient differences b_r all zero) for the coefficient replacement to be invisible on every signal.", "status": "stage 1 accepted; its own stage 2 not received. Shown as reference, not counted in the conclusions.", "locations": ["replay/PAPER.md:L55-L62"]},
+    {"label": "periodic.sign", "statement": "With all intermediate operations exact, the return value can have the opposite sign to the definition sum (x = (M, M, -M), M = 2^53, w = (eps, eps/2, 2 eps): definition -1, return +1 at coordinate 0).", "status": "stage 1 accepted; its own stage 2 not received. Reference only.", "locations": ["replay/PAPER.md:L5", "replay/PAPER.md:L68"]},
+    {"label": "kernel.branch self-chosen family", "statement": "Coefficient-selection formula on 37 self-chosen cases x 2 directions.", "status": "stage 1 accepted with condition (exactly representable products and sums; 1,480/1,480 coordinates per version). Stage 2 not applicable.", "locations": ["replay/PAPER.md:L130"]},
+    {"label": "fixed.cells", "statement": "Regression cells: 19 cells / 69 coordinates (SciPy 1.17.0: 13 cells / 51 coordinates; 1.18.1: 6 cells / 18 coordinates); 2 rounding-diagnosis cells; 7 excluded cells.", "status": "research-side self-check. Stage 1 accepted with conditions for value prediction, storage-format decoding and call identification on self-chosen inputs; the stage 2 of each of the three for the 19 cells has not been received.", "locations": ["replay/PAPER.md:L104", "replay/PAPER.md:L132"]},
+    {"label": "API unit-response transpose and arithmetic examples", "statement": "SciPy 1.17.0 saved values for the near-symmetric unit-response transpose (6 off-diagonal entries differ) and for the finite-intermediate example (NaN at x = 2^1023) and rounding examples with all-ones kernels of lengths 3 and 5.", "status": "research-side saved records, not verified. SciPy 1.18.1 has no measurement for the same inputs: 0/180 components (transpose) and 0/22 coordinates (arithmetic) comparable.", "locations": ["replay/PAPER.md:L51", "replay/PAPER.md:L64", "replay/PAPER.md:L66", "replay/PAPER.md:L136-L141"]}
+  ],
+  "prior_work": [
+    "[SpectroKit](https://github.com/EMSuite/SpectroKit/blob/9febf0596be62b7de7f59880c88acd2789636649/Sources/SpectroEELS/SavitzkyGolay.swift#L76-L84) tests for near symmetry before antisymmetry. Its [accumulation loop](https://github.com/EMSuite/SpectroKit/blob/9febf0596be62b7de7f59880c88acd2789636649/Sources/SpectroEELS/SavitzkyGolay.swift#L98-L135) uses the right coefficient in convolution order to match SciPy 1.18.1. [ndarray-ndimage](https://github.com/imeka/ndarray-ndimage/blob/f829fa2d1e42548c8e962dbd6611fc92920b9f0e/src/filters.rs#L160-L230) and [tomoxide](https://github.com/physwkim/tomoxide/blob/deb6d5f37565472f35cb6c2aed76fb4bcdd8e514/crates/tomoxide-prep/src/filters.rs#L375-L442) also document or implement the pair test.",
+    "[mruby-gpu-image PR #10](https://github.com/yujiteshima/mruby-gpu-image/pull/10) and its [fixed README](https://github.com/yujiteshima/mruby-gpu-image/blob/0e6b1af799e9b94d1c391cb4bc6221f973941f0f/README.md#L153) report an incorrect return on a Gaussian derivative in SciPy 1.13.1. The sign differs from the direct sum. The left coefficient in correlation order is the right one after [kernel reversal](https://github.com/scipy/scipy/blob/v1.18.1/scipy/ndimage/_filters.py#L645-L653) in `convolve1d`.",
+    "The five extensions follow the [SciPy tutorial](https://docs.scipy.org/doc/scipy-1.17.0/tutorial/ndimage.html#filter-functions) and the reflection conventions in [Martucci](https://www.ee.columbia.edu/~marios/symmetry/papers/martucci94symmetric.pdf#page=3). The real periodic transpose follows from the convolution adjoint in [Crockett and Fessler](https://arxiv.org/pdf/2109.09610#page=6). The mirror weights follow from the DCT-I endpoint weights in [Strang](https://epubs.siam.org/doi/pdf/10.1137/S0036144598336745#page=6) and the matrix symmetrization in [Karami et al.](https://webdocs.cs.ualberta.ca/~dale/papers/neurips19a.pdf#page=15).",
+    "Selecting coordinates to separate distinct output rows is the column selection problem described by [Froese et al.](https://arxiv.org/pdf/1512.01150#page=22).",
+    "We thank these authors and developers and the SciPy contributors for making the formulas, source code, tests and examples available."
+  ],
+  "not_claimed": [
+    "Whether the coefficient-selection branch matters in ordinary calls of the public API (not measured).",
+    "Other SciPy versions, builds, platforms, dtypes, axes, the N-dimensional correlate path or GPU paths; SciPy main was compared only as source lines, not executed.",
+    "Priority, any conclusion about all implementations, or a diagnosis of ordinary API use. SciPy issue #2166 concerns single-coefficient exclusion in a different, multi-dimensional path.",
+    "Lean L0. The replay checks finite tables and saved values with exact arithmetic where specified. General identities have prose proofs only. Finite checks do not replace general proofs.",
+    "Full-length output fingerprints of the five modes, minimal saved sets without missing coordinates, origin proposition R, the external-constant candidate propositions, periodic.alias and periodic.sign: their own stage 2 has not been received.",
+    "Internal audit of saved-record formats (vocabulary, pairing and reference checks) is not part of the claims."
+  ],
+  "remaining_obligations": [
+    "Eleven stage-2 rows of the bundled stage table (replay/stages/VERIFICATION.md) have not been received; restart condition: the corresponding stage-2 report is accepted.",
+    "SciPy 1.18.1 measurements for the additional transpose unit responses (0/180 components) and arithmetic examples (0/22 coordinates) are missing; restart condition: paired runs of both versions on the same inputs.",
+    "Effect on ordinary public-API calls is unmeasured.",
+    "The review recorded in changes.md covered an earlier version. A separate in-house AI reader reviewed the README and claims changes of the repackaged version on 2026-12-21; its one scope correction is recorded in changes.md. No human peer review."
+  ]
+}

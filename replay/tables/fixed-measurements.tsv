@@ -1,0 +1,48 @@
+release	case	source	role	column	values
+1.17.0	P-sum-reflect	regression	main		1,-5,-6
+1.17.0	P-sum-reflect	version	comparison		1,-5,-6
+1.17.0	P-sum-mirror	regression	main		2,2,-2
+1.17.0	P-sum-mirror	version	comparison		2,2,-2
+1.17.0	P-sum-nearest	regression	main		-10,-9,-6
+1.17.0	P-sum-nearest	version	comparison		-10,-9,-6
+1.17.0	P-sum-wrap	regression	main		-3,1,2
+1.17.0	P-sum-wrap	version	comparison		-3,1,2
+1.17.0	P-sum-constant	regression	main		26,19,10
+1.17.0	P-sum-constant	version	comparison		26,19,10
+1.17.0	P-transpose	regression	main	0	0,0,1
+1.17.0	P-transpose	regression	reverse	0	0,1,0
+1.17.0	P-transpose	regression	main	1	1,0,0
+1.17.0	P-transpose	regression	reverse	1	0,0,1
+1.17.0	P-transpose	regression	main	2	0,1,0
+1.17.0	P-transpose	regression	reverse	2	1,0,0
+1.17.0	P-transpose	version	comparison		0,0,1,1,0,0,0,1,0
+1.17.0	P-mirror	regression	main	0	0,1,0
+1.17.0	P-mirror	regression	main	1	2,0,2
+1.17.0	P-mirror	regression	main	2	0,1,0
+1.17.0	P-mirror	version	comparison		0,2,0,2,0,2,0,2,0
+1.17.0	Q-F51	regression	main		2,0,0
+1.17.0	Q-F51	version	comparison		2,0,0
+1.17.0	Q-R51	regression	main		0,0,2
+1.17.0	Q-R51	version	comparison		0,0,2
+1.17.0	Q-F52	regression	main		0,0,0
+1.17.0	Q-F52	version	comparison		0,0,0
+1.17.0	Q-R52	regression	main		1,0,1
+1.17.0	Q-R52	version	comparison		1,0,1
+1.17.0	Q-F53	regression	main		0,0,0
+1.17.0	Q-F53	version	comparison		0,0,0
+1.17.0	Q-R53	regression	main		1/2,0,1/2
+1.17.0	Q-R53	version	comparison		1/2,0,1/2
+1.17.0	Q-round	version	comparison		2,1/4503599627370496,2
+1.18.1	Q-F51	regression	main		2,0,0
+1.18.1	Q-F51	version	comparison		2,0,0
+1.18.1	Q-R51	regression	main		0,0,2
+1.18.1	Q-R51	version	comparison		0,0,2
+1.18.1	Q-F52	regression	main		0,0,0
+1.18.1	Q-F52	version	comparison		0,0,0
+1.18.1	Q-R52	regression	main		1,0,1
+1.18.1	Q-R52	version	comparison		1,0,1
+1.18.1	Q-F53	regression	main		0,0,0
+1.18.1	Q-F53	version	comparison		0,0,0
+1.18.1	Q-R53	regression	main		1/2,0,1/2
+1.18.1	Q-R53	version	comparison		1/2,0,1/2
+1.18.1	Q-round	version	comparison		2,1/4503599627370496,2

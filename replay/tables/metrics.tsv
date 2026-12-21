@@ -1,0 +1,16 @@
+key	value
+finite_vectors	15120
+finite_coords	62720
+transpose_pairs	672
+mirror_matrices	30
+mode_pairs	30240
+mode_distinct	19008
+mode_equal	11232
+origin_pairs	28350
+origin_distinct	24112
+origin_equal	4238
+origin_saved_coords	30385
+accepted_cells	19
+accepted_coords	69
+rounding_hold_cells	2
+excluded_cells	7

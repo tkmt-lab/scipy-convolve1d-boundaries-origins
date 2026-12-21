@@ -1,0 +1,1 @@
+Code (*.py, replay/**/*.py, and the CI workflow): Apache-2.0 (Apache-2.0.txt). Original text, tables and saved data (Markdown, JSON, TSV, SHA-256 lists): CC BY 4.0 (CC-BY-4.0.txt). Cited third-party publications and SciPy source files are not redistributed; SciPy code is cited by fixed-version links and short quoted expressions.

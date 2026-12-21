@@ -1,0 +1,101 @@
+claim	case	quantity	value
+finite.sum	constant-short	D x=(0) w=(0,1) c=0 v=3	3
+finite.sum	constant-short	D x=(0,0) w=(0,1) c=0 v=3	3,0
+finite.sum	constant-short	linear part D(e_k)-D(0)	0,0/1,0
+finite.sum	reflect-mirror	D_0 reflect x=(-1,0,1) w=(0,1) c=0	-1
+finite.sum	reflect-mirror	D_0 mirror x=(-1,0,1) w=(0,1) c=0	0
+finite.sum	mirror-n1	D x=(5) w=(1,2,4) c=1 mirror	35
+wrap.transpose	all-real-kernels	matrices n<=5 m<=6 all centers	105
+wrap.transpose	odd-even-origin	o' for m=3 o=1 / m=2 o=0	-1;-1
+wrap.transpose	even-origin	A(w,o=0)^T w=(1,0) n=2	0,1/1,0
+wrap.transpose	even-origin	A(rev,o'=-1)	0,1/1,0
+wrap.transpose	even-origin	A(rev,o'=0) wrong	1,0/0,1
+wrap.transpose	collision	columns n=2 w=(1,2,3,4) o=0	4,6/6,4
+wrap.transpose	collision	columns rev o'=-1	4,6/6,4
+wrap.transpose	one-sided-d51	definition F^T vs R	0/9
+wrap.transpose	one-sided-d51	order model F^T vs R	0/9
+wrap.transpose	one-sided-d51	order model R^T vs F	0/9
+wrap.transpose	one-sided-d51	saved 1.17.0 F^T vs R	0/9
+wrap.transpose	one-sided-d51	saved 1.17.0 R^T vs F	0/9
+wrap.transpose	one-sided-d51	saved 1.18.1 F^T vs R	unmeasured
+wrap.transpose	one-sided-d51	saved 1.18.1 R^T vs F	unmeasured
+wrap.transpose	one-sided-d52	definition F^T vs R	0/9
+wrap.transpose	one-sided-d52	order model F^T vs R	6/9
+wrap.transpose	one-sided-d52	order model R^T vs F	6/9
+wrap.transpose	one-sided-d52	saved 1.17.0 F^T vs R	6/9
+wrap.transpose	one-sided-d52	saved 1.17.0 R^T vs F	6/9
+wrap.transpose	one-sided-d52	saved 1.18.1 F^T vs R	unmeasured
+wrap.transpose	one-sided-d52	saved 1.18.1 R^T vs F	unmeasured
+wrap.transpose	one-sided-d53	definition F^T vs R	0/9
+wrap.transpose	one-sided-d53	order model F^T vs R	6/9
+wrap.transpose	one-sided-d53	order model R^T vs F	6/9
+wrap.transpose	one-sided-d53	saved 1.17.0 F^T vs R	6/9
+wrap.transpose	one-sided-d53	saved 1.17.0 R^T vs F	6/9
+wrap.transpose	one-sided-d53	saved 1.18.1 F^T vs R	unmeasured
+wrap.transpose	one-sided-d53	saved 1.18.1 R^T vs F	unmeasured
+wrap.transpose	length-one	F D/S/order	1/4503599627370496;0;0x0.0p+0
+wrap.transpose	length-one	R D/S/order	1/4503599627370496;1/2251799813685248;0x1.0000000000000p-51
+mirror.weight	symmetric-kernels	matrices n=2..6 m=1,3,5 WA=A^TW	15
+mirror.weight	n1	A for w=(1,2,4) c=1	7
+mirror.weight	n2	A for w=(1,0,1) c=1	0,2/2,0
+mirror.weight	n3-symmetric	A01;A10;(WA)01;(WA)10	2;1;2;2
+mirror.weight	n3-one-sided	A01;A10;(WA)01;(WA)10	1;0;1;0
+mirror.weight	n3-off-center	A01;A10;(WA)01;(WA)10	1;0;1;0
+kernel.branch	priority	branch	symmetric
+kernel.branch	rounded-difference	branch	symmetric
+kernel.branch	half-way-difference	branch	symmetric
+kernel.branch	equality-d52	branch	symmetric
+kernel.branch	outside-d51	branch	general
+kernel.branch	antisymmetric-center	branch	antisymmetric
+kernel.branch	general-order	branch	general
+kernel.branch	rounded-difference	exact |L-R| > eps;rounded |L-R|	True;0x1.0000000000000p-52
+kernel.branch	antisymmetric-center	order x=e0 o=0	0x1.8000000000000p+1,-0x1.0000000000000p+0,0x1.0000000000000p+0
+kernel.branch	general-order	D;public order;source order	3;0x1.0000000000000p+1;0x1.8000000000000p+1
+kernel.branch	pair-rounding	D_0;S_0;order_0	1;1;0x0.0p+0
+kernel.branch	nan-left	branch source;branch table rule	symmetric;general
+kernel.branch	nan-left	order x=e0 n=3 o=0	0x0.0p+0,0x1.0000000000000p+0,0x1.0000000000000p+0
+periodic.alias	residues-n1	b_r	0
+periodic.alias	residues-n1	S-D x=e0 o=0	0
+periodic.alias	residues-n1	S-D x=one o=0	0
+periodic.alias	residues-n2	b_r	1/9007199254740992,-1/9007199254740992
+periodic.alias	residues-n2	S-D x=e0 o=0	1/9007199254740992,-1/9007199254740992
+periodic.alias	residues-n2	S-D x=one o=0	0,0
+periodic.alias	identity	unit inputs n<=4 s<=4 all centers	720
+periodic.alias	theorem-s3	b=-h D;S o=0 x=(1,0)	0,0;0,0
+periodic.alias	theorem-s3	b=+h D;S o=-3 x=(1,0)	1/2251799813685248,0;1/1125899906842624,0
+periodic.alias	alias-finite	D;S;order;API 1.17.0;API 1.18.1	0;0;0x0.0p+0;0x0.0p+0;unmeasured
+periodic.alias	alias-overflow	D;S;order;API 1.17.0;API 1.18.1	0;0;NaN;NaN;unmeasured
+periodic.sign	sign	D;S;order	-1,3,5;1,1,7;0x1.0000000000000p+0,0x1.0000000000000p+0,0x1.c000000000000p+2
+periodic.sign	sign-negative	D;S;order	1,-3,-5;-1,-1,-7;-0x1.0000000000000p+0,-0x1.0000000000000p+0,-0x1.c000000000000p+2
+periodic.sign	length-one	D;S;order	1/18014398509481984;-1/18014398509481984;-0x1.0000000000000p-54
+periodic.alias	finite-rounding	D;S;order;inexact steps	1;1;0x0.0p+0;1
+periodic.alias	finite-rounding	API 1.17.0;API 1.18.1	0x0.0p+0;unmeasured
+periodic.alias	rounding-cancels	D;S;order;inexact steps	0;0;0x0.0p+0;2
+periodic.alias	rounding-cancels	API 1.17.0;API 1.18.1	0x0.0p+0;unmeasured
+periodic.alias	alias-overflow	D;S;order;inexact steps	0;0;NaN;unmeasured
+periodic.alias	alias-overflow	API 1.17.0;API 1.18.1	NaN;unmeasured
+periodic.sign	sign	D;S;order;inexact steps	-1;1;0x1.0000000000000p+0;0
+periodic.sign	sign	API 1.17.0;API 1.18.1	0x1.0000000000000p+0;0x1.0000000000000p+0
+fixed.cells	pair-rounding-cells	D;S;order	1/4503599627370496;9007199254740993/4503599627370496;0x1.0000000000000p+1
+fixed.cells	pair-rounding-cells	diagnostic API 1.17.0,1.18.1	2,2
+mode.projection	three-coordinates	constant output	3,3,3
+mode.projection	three-coordinates	mirror output	0,1,0
+mode.projection	three-coordinates	nearest output	0,0,0
+mode.projection	three-coordinates	reflect output	1,0,0
+mode.projection	three-coordinates	wrap output	0,0,1
+mode.projection	three-coordinates	classes with nearest after losing 0	nearest,reflect
+origin.projection	wrap-n3-m4	origin -2 output	1,0,0
+origin.projection	wrap-n3-m4	origin -1 output	0,0,1
+origin.projection	wrap-n3-m4	origin 0 output	0,1,0
+origin.projection	wrap-n3-m4	origin 1 output	1,0,0
+origin.projection	wrap-n3-m4	full-length equal pairs	-2,1
+origin.projection	wrap-n3-m4	pairs merged when only position 0 arrives	-1,0
+origin.projection	nearest-n4-m2	origin -1 output	1,0,0,0
+origin.projection	nearest-n4-m2	origin 0 output	0,0,0,0
+origin.projection	nearest-n4-m2	arrived (2,) candidates;receipt	-1,0;pending
+origin.projection	nearest-n4-m2	arrived (0,) candidates;receipt	-1;pending
+origin.projection	nearest-n4-m2	arrived (0, 2) candidates;receipt	-1;complete
+origin.projection	n1-m2	constant origin -1;0	1;3
+fixed.cells	origin-erased	order o=0;o=1	0x0.0p+0,0x0.0p+0,0x0.0p+0;0x0.0p+0,0x0.0p+0,0x0.0p+0
+fixed.cells	accepted	cells;coordinates 1.17.0	13;51
+fixed.cells	accepted	cells;coordinates 1.18.1	6;18

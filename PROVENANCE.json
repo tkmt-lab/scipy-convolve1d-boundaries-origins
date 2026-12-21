@@ -1,0 +1,30 @@
+{
+  "title": "SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels",
+  "title_ja": "SciPy convolve1d の境界・原点・近対称核の回帰試験データと再生ツール",
+  "version": "1.0.0",
+  "documentation": {
+    "claims.json": "62ef35021abedba1f276587a9f50f5db4f77976bb09421460c5dfe1be91297e9",
+    "README.md": "1370c33657c37b19b904df69e50805be4a6df1bf1a8308489a6a02449803a128",
+    "VERIFICATION-RECORD.md": "c95eaa493d036f003b249a4c9c257376e2400a42ffcd5220308efa1838656c30",
+    "replay/PAPER.md": "515dbd8d49ca9ce3e3ff5444efb6d06c41eb9d19cb9bb55dca24b1e2bfc1331a",
+    "changes.md": "ccdd5f4f330be623371056e2897812c83144749f9eaa0de8325c8cc60a298939"
+  },
+  "note_source": "Japanese technical note adapted from the earlier Markdown text (SHA-256 dccdf5cfc886379f51e219d6ed5a4649fac915ce056a9c6eb62c49a8f5184ab5). Clarifications, scope and references were updated. The 15 metric rows are unchanged.",
+  "replay_parts": {
+    "replay/ (PAPER.md, README.md)": "technical note and replay instructions",
+    "replay/tables/": "16 supplied files including outputs.sha256, plus the seven generated tables",
+    "replay/proofs/": "proof review part (16 files)",
+    "replay/stages/": "Verification table. The public copy corrects line 51 only. The original description omitted d=51 and did not distinguish the length-seven L inputs. The stage and verdict are unchanged.",
+    "replay/sources/": "version-specific references. Additional sources for prior work are cited in README.md and claims.json."
+  },
+  "tables": {
+    "replay/tables/outputs.sha256": "05f423fdde8cf1c4bb673529bdfc1f449ef569d961ee2313853012297aec271e",
+    "replay/tables/metrics.tsv": "02363ca37c2e39846a92defa090517b2cd223633b7708bbf48c3e0024b708bce",
+    "replay/tables/threshold-observations.tsv": "83e90276407d2187b926859951958ec7618988bd58de5d8aa5039ab9240f9806",
+    "replay/tables/witnesses.tsv": "a968154de2b1fefce9a8fb85f4a2c70b9215dd92a37e0fff3b99e79a25cfacc4"
+  },
+  "TABLES.md": "c238339916a2ec8b7a18a2e0ab8aeff784905300a0f72c456106d2e607b1513d",
+  "measurements": "Saved Linux x86_64 NumPy/CPU float64 returns of scipy.ndimage.convolve1d (NumPy 2.3.5 with SciPy 1.17.0 and, for the specified cases, SciPy 1.18.1). In replay/tables/periodic-observations.tsv the 438 rows each include both versions, convolve1d and the corresponding correlate1d with reversed weights and adjusted origin, and both wrap and grid-wrap (3,504 values). The full E/L comparison with returns is cited from stage 2. No SciPy call was made to build this packet.",
+  "build": "Python 3.10+ standard library. Rebuild the seven TSV tables from the bundled records with replay/tables/rebuild.py. The parent command also renders and compares TABLES.md.",
+  "reproduction": "Run python3 -B check_packet.py and python3 -OB check_packet.py from the repository root."
+}

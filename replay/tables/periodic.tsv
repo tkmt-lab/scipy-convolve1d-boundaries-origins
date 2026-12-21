@@ -1,0 +1,12 @@
+key	value
+case_labels	136
+distinct_arguments	132
+model_coords	438
+symmetric_coords	194
+antisymmetric_coords	48
+general_coords	196
+saved_api_coords	3504
+coords_different_from_definition	309
+sign_reversals	54
+sign_reversals_exact_guard_and_output	45
+coords_with_output_rounding	150

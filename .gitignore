@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+replay/regenerated/
+replay/tables/run1/
+replay/tables/run2/
+replay/tables/examples1.txt
+replay/tables/examples2.txt

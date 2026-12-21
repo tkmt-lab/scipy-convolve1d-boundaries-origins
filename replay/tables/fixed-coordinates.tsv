@@ -1,0 +1,76 @@
+target_version	case_id	i	j	status	branch	D	H	regression_api	version_api
+1.17.0	P-sum-reflect	0		accepted		1	1	1	1
+1.17.0	P-sum-reflect	1		accepted		-5	-5	-5	-5
+1.17.0	P-sum-reflect	2		accepted		-6	-6	-6	-6
+1.17.0	P-sum-mirror	0		accepted		2	2	2	2
+1.17.0	P-sum-mirror	1		accepted		2	2	2	2
+1.17.0	P-sum-mirror	2		accepted		-2	-2	-2	-2
+1.17.0	P-sum-nearest	0		accepted		-10	-10	-10	-10
+1.17.0	P-sum-nearest	1		accepted		-9	-9	-9	-9
+1.17.0	P-sum-nearest	2		accepted		-6	-6	-6	-6
+1.17.0	P-sum-wrap	0		accepted		-3	-3	-3	-3
+1.17.0	P-sum-wrap	1		accepted		1	1	1	1
+1.17.0	P-sum-wrap	2		accepted		2	2	2	2
+1.17.0	P-sum-constant	0		accepted		26	26	26	26
+1.17.0	P-sum-constant	1		accepted		19	19	19	19
+1.17.0	P-sum-constant	2		accepted		10	10	10	10
+1.17.0	P-transpose	0	0	accepted		0	0	0	0
+1.17.0	P-transpose	0	1	accepted		0	0	0	0
+1.17.0	P-transpose	0	2	accepted		1	1	1	1
+1.17.0	P-transpose	1	0	accepted		1	1	1	1
+1.17.0	P-transpose	1	1	accepted		0	0	0	0
+1.17.0	P-transpose	1	2	accepted		0	0	0	0
+1.17.0	P-transpose	2	0	accepted		0	0	0	0
+1.17.0	P-transpose	2	1	accepted		1	1	1	1
+1.17.0	P-transpose	2	2	accepted		0	0	0	0
+1.17.0	P-mirror	0	0	accepted		0	0	0	0
+1.17.0	P-mirror	0	1	accepted		2	2	2	2
+1.17.0	P-mirror	0	2	accepted		0	0	0	0
+1.17.0	P-mirror	1	0	accepted		2	2	2	2
+1.17.0	P-mirror	1	1	accepted		0	0	0	0
+1.17.0	P-mirror	1	2	accepted		2	2	2	2
+1.17.0	P-mirror	2	0	accepted		0	0	0	0
+1.17.0	P-mirror	2	1	accepted		2	2	2	2
+1.17.0	P-mirror	2	2	accepted		0	0	0	0
+1.17.0	Q-F51	0		accepted	general	2	2	2	2
+1.17.0	Q-F51	1		accepted	general	0	0	0	0
+1.17.0	Q-F51	2		accepted	general	0	0	0	0
+1.17.0	Q-R51	0		accepted	general	0	0	0	0
+1.17.0	Q-R51	1		accepted	general	0	0	0	0
+1.17.0	Q-R51	2		accepted	general	2	2	2	2
+1.17.0	Q-F52	0		accepted	symmetric	1	0	0	0
+1.17.0	Q-F52	1		accepted	symmetric	0	0	0	0
+1.17.0	Q-F52	2		accepted	symmetric	0	0	0	0
+1.17.0	Q-R52	0		accepted	symmetric	0	1	1	1
+1.17.0	Q-R52	1		accepted	symmetric	0	0	0	0
+1.17.0	Q-R52	2		accepted	symmetric	1	1	1	1
+1.17.0	Q-F53	0		accepted	symmetric	1/2	0	0	0
+1.17.0	Q-F53	1		accepted	symmetric	0	0	0	0
+1.17.0	Q-F53	2		accepted	symmetric	0	0	0	0
+1.17.0	Q-R53	0		accepted	symmetric	0	1/2	1/2	1/2
+1.17.0	Q-R53	1		accepted	symmetric	0	0	0	0
+1.17.0	Q-R53	2		accepted	symmetric	1/2	1/2	1/2	1/2
+1.17.0	Q-round	0		rounding_hold	symmetric	1/4503599627370496	9007199254740993/4503599627370496		2
+1.17.0	Q-round	1		rounding_hold	symmetric	0	1/4503599627370496		1/4503599627370496
+1.17.0	Q-round	2		rounding_hold	symmetric	2	2		2
+1.18.1	Q-F51	0		accepted	general	2	2	2	2
+1.18.1	Q-F51	1		accepted	general	0	0	0	0
+1.18.1	Q-F51	2		accepted	general	0	0	0	0
+1.18.1	Q-R51	0		accepted	general	0	0	0	0
+1.18.1	Q-R51	1		accepted	general	0	0	0	0
+1.18.1	Q-R51	2		accepted	general	2	2	2	2
+1.18.1	Q-F52	0		accepted	symmetric	1	0	0	0
+1.18.1	Q-F52	1		accepted	symmetric	0	0	0	0
+1.18.1	Q-F52	2		accepted	symmetric	0	0	0	0
+1.18.1	Q-R52	0		accepted	symmetric	0	1	1	1
+1.18.1	Q-R52	1		accepted	symmetric	0	0	0	0
+1.18.1	Q-R52	2		accepted	symmetric	1	1	1	1
+1.18.1	Q-F53	0		accepted	symmetric	1/2	0	0	0
+1.18.1	Q-F53	1		accepted	symmetric	0	0	0	0
+1.18.1	Q-F53	2		accepted	symmetric	0	0	0	0
+1.18.1	Q-R53	0		accepted	symmetric	0	1/2	1/2	1/2
+1.18.1	Q-R53	1		accepted	symmetric	0	0	0	0
+1.18.1	Q-R53	2		accepted	symmetric	1/2	1/2	1/2	1/2
+1.18.1	Q-round	0		rounding_hold	symmetric	1/4503599627370496	9007199254740993/4503599627370496		2
+1.18.1	Q-round	1		rounding_hold	symmetric	0	1/4503599627370496		1/4503599627370496
+1.18.1	Q-round	2		rounding_hold	symmetric	2	2		2
